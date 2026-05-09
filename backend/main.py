@@ -4,10 +4,16 @@ from qrgenerator import generate_qr_bytes
 
 app = FastAPI(title="QR Generator API")
 
+origins = [
+    "https://qrcode.katiba-ai.com",  # Your new frontend
+    "https://qrbackend.katiba-ai.com"
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["GET"],
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
