@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .text-glow-brand {
+    text-shadow: 0 0 20px rgba(46, 204, 113, 0.4);
+  }
+}
+
+body {
+  @apply bg-[#0a0a0a] text-white m-0 min-h-screen overflow-x-hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  @apply min-h-screen w-full flex items-center justify-center relative;
+}
+
+/* Antigravity background radial glow */
+body::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(46, 204, 113, 0.15) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
